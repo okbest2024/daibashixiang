@@ -1,16 +1,78 @@
-# React + Vite
+# 待办事项提醒工具
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个使用 React + Vite 开发的网页版待办事项提醒工具。它适合用来记录日常任务、设置提醒时间、按状态筛选事项，并在浏览器中自动保存你的待办数据。
 
-Currently, two official plugins are available:
+## 项目亮点
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- 新增待办事项：支持填写事项标题、备注、提醒时间、优先级和分类。
+- 状态管理：可以快速标记完成、删除事项、清除已完成任务。
+- 智能筛选：支持按全部、未完成、今天、已逾期、已完成进行筛选。
+- 搜索功能：可根据事项标题、备注和分类快速查找。
+- 到期提示：自动识别今天要处理的事项和已经逾期的事项。
+- 本地保存：使用浏览器 `localStorage` 保存数据，刷新页面后内容不会丢失。
+- 响应式界面：适配桌面端和移动端，打开网页即可使用。
 
-## React Compiler
+## 技术栈
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- Vite
+- JavaScript
+- CSS
+- ESLint
 
-## Expanding the ESLint configuration
+## 本地运行
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+克隆项目后，进入项目目录并安装依赖：
+
+```bash
+npm install
+```
+
+启动开发服务器：
+
+```bash
+npm run dev
+```
+
+构建生产版本：
+
+```bash
+npm run build
+```
+
+代码检查：
+
+```bash
+npm run lint
+```
+
+## 使用说明
+
+打开页面后，在左侧表单中填写待办事项信息并点击“添加”。新增事项会出现在右侧列表中，你可以通过顶部筛选按钮查看不同状态的任务，也可以使用搜索框快速定位内容。
+
+任务到期时间为今天时，会计入“今天”统计；如果超过提醒时间仍未完成，会自动显示为逾期状态。
+
+## 项目结构
+
+```text
+src/
+  App.jsx      # 应用主逻辑和页面结构
+  App.css      # 页面组件样式
+  index.css    # 全局主题样式
+  main.jsx     # React 入口文件
+```
+
+## 适合场景
+
+- 日常待办管理
+- 学习计划提醒
+- 工作任务记录
+- 简单个人效率工具原型
+
+## 后续可扩展方向
+
+- 增加浏览器通知提醒
+- 支持任务编辑
+- 支持数据导入和导出
+- 增加标签、日历视图或看板视图
+- 接入后端账号系统，实现多设备同步
